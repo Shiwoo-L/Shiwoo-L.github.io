@@ -1,0 +1,16 @@
+[
+  {
+    "title": "artist residency",
+    "year": "2026",
+    "type": "architecture",
+    "location": "coliumo, chile",
+    "cover": "images/residency/cover.jpg"
+  },
+  {
+    "title": "kinetic acrylic model",
+    "year": "2026",
+    "type": "object",
+    "location": "ithaca, ny",
+    "cover": "images/kinetic/cover.jpg"
+  }
+]
