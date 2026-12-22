@@ -1,16 +1,58 @@
 [
   {
-    "title": "artist residency",
-    "year": "2026",
+    "id": "harborview",
+    "title": "harborview cultural center",
+    "year": 2026,
     "type": "architecture",
-    "location": "coliumo, chile",
-    "cover": "images/residency/cover.jpg"
+    "cover": "images/harborview.svg",
+    "description": "sample project · replace this text in projects.json",
+    "images": [
+      {
+        "src": "images/harborview.svg",
+        "caption": "axonometric study"
+      }
+    ]
   },
   {
-    "title": "kinetic acrylic model",
-    "year": "2026",
-    "type": "object",
-    "location": "ithaca, ny",
-    "cover": "images/kinetic/cover.jpg"
+    "id": "skyline",
+    "title": "skyline innovation tower",
+    "year": 2026,
+    "type": "architecture",
+    "cover": "images/skyline.svg",
+    "description": "sample project · replace this text in projects.json",
+    "images": [
+      {
+        "src": "images/skyline.svg",
+        "caption": "axonometric study"
+      }
+    ]
+  },
+  {
+    "id": "riverside",
+    "title": "riverside stem campus",
+    "year": 2026,
+    "type": "architecture",
+    "cover": "images/riverside.svg",
+    "description": "sample project · replace this text in projects.json",
+    "images": [
+      {
+        "src": "images/riverside.svg",
+        "caption": "axonometric study"
+      }
+    ]
+  },
+  {
+    "id": "heritage",
+    "title": "heritage courthouse renovation",
+    "year": 2025,
+    "type": "architecture",
+    "cover": "images/heritage.svg",
+    "description": "sample project · replace this text in projects.json",
+    "images": [
+      {
+        "src": "images/heritage.svg",
+        "caption": "axonometric study"
+      }
+    ]
   }
 ]

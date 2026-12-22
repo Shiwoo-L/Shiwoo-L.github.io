@@ -1,0 +1,35 @@
+SHIWOO LEE / PORTFOLIO
+
+Extract the ZIP before opening the files. Copy the six files and three folders
+from the extracted folder into the top level of your repository. Keep your existing .git
+folder, README and CNAME. Back up any work before replacing files.
+
+QUICK DEMO
+Double-click index.html. Hover or tab through a row to see its illustration.
+Click a row for details. Click an image to view the original. Click shiwoo lee
+for the information page. On touch screens tap a row to open the project.
+This direct-file demo uses the examples in script.js. It cannot read projects.json.
+
+PREVIEW YOUR EDITS
+Open the repository folder in VS Code. Use Live Server on index.html or, with
+Python installed on Windows, open Terminal > New Terminal and run
+py -m http.server 8000 --bind 127.0.0.1
+Visit http://127.0.0.1:8000/ and refresh after edits. Press Ctrl+C to stop.
+GitHub Pages reads the same projects.json as this local server.
+
+EDIT WORKS
+All four entries and drawings are examples. Replace them before publishing.
+Put image files in images/. Use simple lowercase names like residency-plan.jpg.
+In projects.json replace title, year, type, cover and description.
+Give each project a unique id without spaces. Use the same id to keep its URL.
+Optional text fields include location, studio and credits. Add objects inside
+images with src, caption and optional alt. Use a small cover for fast previews
+and full-size files for the project page. Keep paths relative, e.g. images/plan.jpg.
+Duplicate a complete project object to add a row. Separate entries with commas.
+The last entry has no trailing comma. File order controls the index order.
+
+EDIT DESIGN
+Change variables at the top of style.css. For a thinner typewriter font,
+change --font to "lm light", monospace. The font license is in fonts/.
+Edit information.html for your bio. Add CV files here in documents/.
+Keep unpublished or private items outside your public repository.
