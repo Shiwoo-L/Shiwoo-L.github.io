@@ -27,7 +27,7 @@ main {margin:clamp(44px,10vh,150px) 4vw 8vh var(--left)}
 .entry {display:grid;grid-template-columns:var(--year) var(--title) 1fr;align-items:baseline;min-height:var(--row);padding:2px 0}
 .entry span {padding-right:12px;overflow-wrap:anywhere;transition:opacity var(--fade) ease}
 .preview {position:fixed;top:var(--preview-top);right:var(--preview-right);width:var(--preview-width);height:var(--preview-height);pointer-events:none;visibility:hidden;object-fit:contain;object-position:right top;transition:none;animation:none}
-@media(hover:hover) and (min-width:761px) {
+@media (min-width:1px) {
   .index:has(.entry:hover) .entry:not(:hover) span {opacity:var(--inactive)}
   .entry:hover .preview,.index:not(:hover) .entry:focus-visible .preview {visibility:visible}
 }
@@ -48,7 +48,7 @@ nav a:hover,header a:hover,.bio a:hover {text-decoration:underline}
   .index {width:100%}
   .entry {grid-template-columns:15% 54% 31%;padding:9px 0;min-height:42px}
   .entry span:last-child {padding:0}
-  .preview {display:none}
+  .preview{width:42vw;height:28vh;top:auto;bottom:4vh;right:4vw}
   .detail {display:block}
   .notes {position:static;margin-bottom:40px}
 }
@@ -74,3 +74,8 @@ header nav{margin:0;gap:2em}
 .bio h1:not(:first-child){margin-top:18px}
 .frame{width:86vw;height:min(57.33vw,65vh)}
 }
+
+.entry:hover .preview,.entry.mouse .preview{visibility:visible}
+.sample-note{position:fixed;bottom:1.5vh;left:3vw;color:#666;font-size:11px}
+.intro{background:#fafafa;left:0;right:0;top:0;bottom:0;align-items:center;justify-items:center}
+header nav{gap:0} header nav a+a{margin-left:2em}

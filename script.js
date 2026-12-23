@@ -130,12 +130,27 @@ function urlFor(p) {
 }
 
 const number = i => String(i + 1).padStart(2,'0');
-const sessionKey = 'shiwoo.intro.v2';
-function seen(){
-  try {return sessionStorage.getItem(sessionKey)==='1'} catch {return false}
+function coverImage(img,work,linkEl){
+  return new Promise(resolve=>{
+    let fallback=false;
+    img.onload=()=>resolve(true);
+    img.onerror=()=>{
+      if(fallback){img.remove();resolve(false);return}
+      fallback=true;
+      img.src='samples/'+work.id+'.jpg';
+      if(linkEl) linkEl.href=img.src;
+      img.onload=()=>{
+        if(!document.querySelector('.sample-note')){
+          document.body.append(element('small','prototype · sample imagery','sample-note'));
+        }
+        resolve(true);
+      };
+    };
+    img.src=work.cover;
+  });
 }
 function opening(rows, force=false){
-  if(!force && (seen() || matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  if(!force && (location.hash==='#index' || matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   const layer = element('div',null,'intro');
   layer.setAttribute('aria-hidden','true');
   const frame = element('div',null,'frame');
@@ -150,12 +165,12 @@ function opening(rows, force=false){
   }
   layer.onclick=close;
   document.addEventListener('keydown',close);
-  try {sessionStorage.setItem(sessionKey,'1')}catch{}
+
   const ready=[];
   const loads=rows.map(async (img,i)=>{
-    try{await img.decode(); if(img.naturalWidth) ready.push({img,i})}catch{}
+    if(await img.loaded) ready.push({img,i})
   });
-  Promise.race([Promise.all(loads),new Promise(resolve=>setTimeout(resolve,650))]).then(()=>{
+  Promise.race([Promise.all(loads),new Promise(resolve=>setTimeout(resolve,3500))]).then(()=>{
     if(closed || !ready.length) return close();
     for(let j=ready.length-1;j>0;j--){
       const k=Math.floor(Math.random()*(j+1));
@@ -172,7 +187,7 @@ function opening(rows, force=false){
       const {img,i}=ready[n];
       const shot=img.cloneNode();
       shot.className='';
-      frame.replaceChildren(shot,element('span',number(i)));
+      frame.textContent=''; frame.append(shot,element('span',number(i)));
       timer=setTimeout(()=>show(n+1),durations[total===1?8:Math.round(8*n/(total-1))]);
     }
     show(0);
@@ -193,22 +208,27 @@ function showIndex(works) {
     const preview = element('img', null, 'preview');
     preview.alt = '';
     preview.loading = 'eager';
-    preview.onerror = () => preview.remove();
-    preview.src = work.cover;
-    preview.decode().catch(() => {});
+    preview.loaded=coverImage(preview,work);
+    row.onmouseenter=()=>row.classList.add('mouse');
+    row.onmouseleave=()=>row.classList.remove('mouse');
     previews.push(preview);
     row.append(preview);
     index.append(row);
   }
   main.append(index);
-  opening(previews);
+  function begin(force){
+    if(document.hidden){
+      document.addEventListener('visibilitychange',()=>begin(force),{once:true});
+    }else opening(previews,force);
+  }
+  begin(false);
 }
 
 function showProject(works) {
   const id = new URLSearchParams(location.search).get('id');
   const i = works.findIndex(work => work.id === id);
   if (i < 0) {
-    main.append(link('project unavailable — back to portfolio', 'index.html'));
+    main.append(link('project unavailable — back to portfolio', 'index.html#index'));
     return;
   }
   const work = works[i];
@@ -219,22 +239,22 @@ function showProject(works) {
     element('p', [work.year, work.type, work.location, work.studio, work.credits].filter(Boolean).join('\n')),
     element('p', work.description));
   const nav = element('nav');
-  nav.append(link('index', 'index.html'));
+  nav.append(link('index', 'index.html#index'));
   if (works.length > 1) {
     nav.append(link('previous', urlFor(works[(i + works.length - 1) % works.length])),
       link('next', urlFor(works[(i + 1) % works.length])));
   }
   notes.append(nav);
   const gallery = element('div');
-  for (const item of work.images?.length ? work.images : [work.cover]) {
+  for (const item of work.images && work.images.length ? work.images : [work.cover]) {
     const src = typeof item === 'string' ? item : item.src;
     const figure = element('figure');
     const full = link(null, src);
     full.target = '_blank';
     full.rel = 'noopener';
     const image = element('img');
-    image.onerror = () => figure.remove();
-    image.src = src;
+    if(src===work.cover) coverImage(image,work,full).then(ok=>{if(!ok)figure.remove()});
+    else {image.onerror=()=>figure.remove(); image.src=src;}
     image.alt = item.alt || item.caption || work.title;
     image.loading = 'lazy';
     full.append(image);
