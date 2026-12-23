@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap");
 /* Change these settings to adjust the index. */
 :root {
   --paper:#fafafa;
@@ -52,3 +53,24 @@ nav a:hover,header a:hover,.bio a:hover {text-decoration:underline}
   .notes {position:static;margin-bottom:40px}
 }
 @media(prefers-reduced-motion:reduce){.entry span{transition:none}}
+
+:root{--font:"IBM Plex Mono","Courier New",monospace}
+body{font-weight:500}
+header nav{margin:0;gap:2em}
+[aria-current="page"]{text-decoration:underline;text-underline-offset:3px}
+.entry{grid-template-columns:4vw calc(var(--year) - 4vw) var(--title) 1fr}
+.bio{display:grid;grid-template-columns:var(--year) minmax(0,42ch);gap:32px 0}
+.bio p{margin:0}
+.bio a{text-decoration:underline;text-underline-offset:3px}
+.intro{position:fixed;inset:0;background:var(--paper);display:grid;place-items:center;z-index:10;cursor:pointer;transition:opacity 600ms ease}
+.intro.out{opacity:0}
+.frame{position:relative;width:45vw;height:min(30vw,68vh)}
+.frame img{width:100%;height:100%;object-fit:contain;display:block}
+.frame span{position:absolute;top:calc(100% + 9px);left:0;font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+.entry{grid-template-columns:10% 17% 43% 30%}
+.entry span{padding-right:5px}
+.bio{grid-template-columns:1fr;gap:10px}
+.bio h1:not(:first-child){margin-top:18px}
+.frame{width:86vw;height:min(57.33vw,65vh)}
+}
